@@ -1,0 +1,291 @@
+:root {
+    --primary-color: #f9004d; /* Рожево-червоний */
+    --secondary-color: #1f212d; /* Темно-синьо-сірий */
+    --text-dark: #1f212d; /* Темний текст */
+    --text-medium: #3c3e45; /* Текст заголовків H2/H3 */
+    --text-light: #717173; /* Світлий текст параграфів, дат */
+    --background-light: #ffffff; /* Основний світлий фон */
+    --background-medium: #f6f6f6; /* Фон секції Portfolio */
+    --placeholder-bg: #e0e5ea; /* Фон плейсхолдерів портфоліо */
+    --illustration-bg: #e9eef3; /* Фон плейсхолдера ілюстрації */
+    --shadow-color: rgba(0, 0, 0, 0.07); /* Колір тіні карток */
+}
+
+/* --- Загальні стилі --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    font-size: 16px; /* Базовий розмір */
+    line-height: 1.7; /* Базова висота рядка */
+}
+
+.container {
+    max-width: 1170px; /* Ширина контейнера як у макеті */
+    margin: 0 auto;
+    padding: 0 15px; /* Стандартні відступи для контейнера */
+}
+
+section {
+    padding: 100px 0; /* Вертикальні відступи секцій */
+    position: relative;
+    overflow: hidden;
+}
+
+h2, h3 {
+    color: var(--text-medium);
+    margin-top: 0;
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-light);
+    margin-top: 0;
+    margin-bottom: 1em; /* Стандартний відступ для параграфів */
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #d10042; /* Трохи темніший primary при наведенні */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Заголовки секцій --- */
+.section-header {
+     margin-bottom: 60px;
+     text-align: center; /* За замовчуванням */
+}
+.section-header.text-left {
+    text-align: left;
+    margin-bottom: 20px; /* Менший відступ для секції About Us */
+}
+/* Для секцій Creative Work та Blog Stories, де стрілки справа */
+.section-header.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Вирівнювання по низу */
+    text-align: left;
+    margin-bottom: 50px; /* Відступ під заголовком і стрілками */
+}
+ .section-header.flex-header > div {
+     /* Щоб заголовок і підзаголовок були разом */
+     flex-basis: auto;
+ }
+
+
+.section-subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 48px; /* Розмір головного заголовка секції */
+    font-weight: 700;
+    color: var(--text-medium);
+    margin: 0;
+    line-height: 1.2;
+}
+ /* Відступ під заголовком тільки якщо він останній елемент у .section-header */
+ .section-header.text-left .section-title {
+     margin-bottom: 25px;
+ }
+ .section-header.flex-header .section-title {
+     margin-bottom: 0; /* Заголовок всередині flex-header не має нижнього відступу */
+ }
+
+
+.section-description {
+    font-size: 18px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 40px; /* Відступ для About Us */
+    max-width: none; /* Без обмеження ширини */
+}
+
+
+.navigation-arrows {
+    font-size: 24px;
+    color: #ccc;
+    margin-bottom: 0; /* Відступ вже регулюється section-header.flex-header */
+    white-space: nowrap; /* Щоб стрілки не переносились */
+}
+
+.navigation-arrows .arrow {
+    cursor: pointer;
+    margin-left: 15px;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px; /* Центруємо текст по вертикалі */
+    text-align: center;
+    border-radius: 50%;
+    background-color: var(--background-light);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    color: var(--text-dark);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 500; /* Для кращого вигляду текстових стрілок */
+}
+ .navigation-arrows .arrow:hover {
+     background-color: var(--primary-color);
+     color: var(--background-light); /* Білий для hover */
+ }
+
+
+/* --- About Us Section --- */
+ .about-us-section {
+      background-color: var(--background-light);
+      padding: 100px 0;
+ }
+.about-us {
+    display: flex;
+    align-items: center;
+    gap: 80px; /* Відступ між ілюстрацією і текстом */
+    padding: 0; /* Секція вже має відступи */
+}
+
+.about-us .illustration-placeholder {
+    flex: 1;
+    max-width: 50%; /* Обмеження ширини */
+    height: auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.about-us .illustration-placeholder img {
+    width: 100%;
+    height: 100%; /* Займає всю висоту плейсхолдера */
+    object-fit: contain; /* Показує ВСЕ зображення без обрізання */
+    display: block;
+}
+
+.about-us .text-content {
+    flex: 1;
+}
+
+
+/* --- Creative Work Section --- */
+.creative-work {
+     background-color: var(--background-medium);
+     padding: 100px 0;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.portfolio-item {
+    height: 280px;
+    background-color: var(--placeholder-bg);
+    border-radius: 8px;
+}
+
+.see-more {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.see-more a {
+    color: var(--primary-color);
+    font-weight: 500;
+     font-size: 18px;
+     padding-bottom: 2px;
+     border-bottom: 1px solid var(--primary-color);
+}
+ .see-more a:hover {
+     color: #d10042;
+     border-bottom-color: #d10042;
+ }
+
+
+/* --- Blog Section --- */
+.blog-stories {
+    background-color: var(--background-light);
+    padding: 100px 0;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: left;
+}
+
+.blog-card {
+    padding: 40px;
+    border-radius: 8px;
+    background-color: var(--background-light);
+    box-shadow: 0 10px 30px var(--shadow-color);
+     position: relative;
+     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+ .blog-card:hover {
+     transform: translateY(-5px);
+     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+ }
+
+.blog-card.highlighted {
+    background-color: var(--primary-color);
+}
+
+.blog-card .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-medium);
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+.blog-card.highlighted .card-title,
+.blog-card.highlighted .card-date,
+.blog-card.highlighted .card-text {
+    color: #ffffff;
+}
+
+.blog-card .card-date {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.blog-card .card-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.blog-card .card-arrow {
+    font-size: 24px;
+    color: var(--primary-color);
+    text-decoration: none;
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+     transition: transform 0.3s ease;
+}
+ .blog-card:hover .card-arrow {
+     transform: translateX(5px);
+ }
+
+.blog-card.highlighted .card-arrow {
+    color: #ffffff;
+}
